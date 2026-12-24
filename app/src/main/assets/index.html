@@ -7,206 +7,224 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;
-background:linear-gradient(180deg,#0d9488 0%,#155e75 52%,#312e81 100%);transition:background .6s}
-body.theme1{background:linear-gradient(180deg,#166534 0%,#14532d 52%,#3f2d12 100%)}
-body.theme2{background:linear-gradient(180deg,#1e1b4b 0%,#312e81 52%,#0f172a 100%)}
-#app{position:relative;height:100dvh;max-width:680px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e8ecf4;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+background:
+ radial-gradient(120% 70% at 50% -10%,rgba(56,189,248,.16),transparent 60%),
+ radial-gradient(90% 60% at 85% 110%,rgba(167,139,250,.14),transparent 60%),
+ linear-gradient(180deg,#0b1020 0%,#0d1226 55%,#080b16 100%)}
+#app{position:relative;height:100dvh;max-width:640px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}
 .screen{flex:1;display:none;flex-direction:column;align-items:center;overflow:hidden;min-height:0}
 .screen.on{display:flex}
-/* NoPop badge */
-.badge{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.35);
+.badge{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);
 border-radius:999px;padding:6px 16px 6px 8px;margin-top:14px}
-.badge b{font-size:19px;letter-spacing:.5px}
-.badge span{font-size:12.5px;opacity:.92}
+.badge b{font-size:15px;letter-spacing:2.5px}
+.badge span{font-size:12px;color:#9fb0cc}
 .badge svg{flex:none}
-/* Menu */
-h1.title{margin:12px 0 2px;font-size:clamp(46px,14vw,68px);line-height:1.02;text-align:center;font-weight:900;letter-spacing:.5px;
-background:linear-gradient(180deg,#fffbe8 15%,#fde68a 48%,#f59e0b 74%,#fff3b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-filter:drop-shadow(0 3px 0 rgba(90,50,0,.55)) drop-shadow(0 8px 18px rgba(0,0,0,.45))}
-.sub{font-size:16px;opacity:.95;text-align:center;margin:4px 10px 6px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.trio-row{display:flex;gap:12px;margin:16px 0 6px}
-.trio-row i{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:36px;font-style:normal;
-background:linear-gradient(180deg,#fffdf4,#fdeec9);border:3px solid #f59e0b;border-radius:16px;
-box-shadow:inset 0 -8px 12px rgba(0,0,0,.14),inset 0 8px 10px rgba(255,255,255,.8),0 6px 14px rgba(0,0,0,.4);animation:bob 2.2s ease-in-out infinite}
-.trio-row i:nth-child(2){border-color:#ec4899;animation-delay:.25s;transform:translateY(-6px)}
-.trio-row i:nth-child(3){border-color:#3b82f6;animation-delay:.5s}
-@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-8px}}
-.btn{appearance:none;border:none;cursor:pointer;color:#fff;font-family:inherit;font-weight:800;border-radius:18px;
-padding:15px 30px;font-size:20px;min-width:min(320px,86vw);margin:7px 0;text-shadow:0 1px 2px rgba(0,0,0,.45);
-background:linear-gradient(180deg,#5eead4,#0d9488 55%,#0f766e);box-shadow:0 6px 0 #134e4a,0 12px 22px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.6);transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #134e4a,0 6px 12px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.6)}
-.btn.alt{background:linear-gradient(180deg,#fcd34d,#f59e0b 55%,#d97706);box-shadow:0 6px 0 #92400e,0 12px 22px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.6)}
-.btn.alt:active{box-shadow:0 2px 0 #92400e,0 6px 12px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.6)}
-.btn.small{min-width:0;padding:11px 22px;font-size:16px;border-radius:14px}
-.howto{margin:14px 6px 8px;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.25);border-radius:18px;
-padding:12px 18px;font-size:15px;line-height:1.55;max-width:min(480px,94vw)}
-.howto b{color:#fde68a}
-.total-stars{font-size:17px;font-weight:800;margin-top:6px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-/* Level select */
+h1.title{margin:20px 0 4px;font-size:clamp(44px,13vw,64px);line-height:1.04;text-align:center;font-weight:800;letter-spacing:7px;
+background:linear-gradient(180deg,#fff 10%,#a5f3fc 45%,#38bdf8 75%,#818cf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 22px rgba(56,189,248,.35))}
+.sub{font-size:14.5px;color:#9fb0cc;text-align:center;margin:4px 14px 8px;letter-spacing:.4px;line-height:1.5}
+.trio-row{display:flex;gap:14px;margin:18px 0 8px}
+.trio-row i{width:66px;height:66px;display:flex;align-items:center;justify-content:center;font-size:34px;font-style:normal;color:var(--tc);
+background:linear-gradient(160deg,#1c2440,#11172c);border:1.5px solid var(--tc);border-radius:16px;
+box-shadow:0 0 18px -2px var(--tc),inset 0 1px 0 rgba(255,255,255,.18),0 10px 20px rgba(0,0,0,.5);animation:bob 2.6s ease-in-out infinite;text-shadow:0 0 12px var(--tc)}
+.trio-row i:nth-child(2){animation-delay:.3s;transform:translateY(-7px)}
+.trio-row i:nth-child(3){animation-delay:.6s}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.btn{appearance:none;cursor:pointer;color:#eaf6ff;font-family:inherit;font-weight:700;letter-spacing:1.6px;border-radius:16px;
+padding:15px 30px;font-size:17px;min-width:min(320px,86vw);margin:6px 0;border:1px solid rgba(125,211,252,.55);
+background:linear-gradient(180deg,rgba(56,189,248,.30),rgba(14,116,233,.28));box-shadow:0 0 20px -4px rgba(56,189,248,.65),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.alt{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:#c7d2e8}
+.btn.daily{border-color:rgba(250,204,21,.5);background:linear-gradient(180deg,rgba(250,204,21,.20),rgba(217,119,6,.16));box-shadow:0 0 20px -6px rgba(250,204,21,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.howto{margin:14px 4px 6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);border-radius:16px;
+padding:12px 16px;font-size:13.5px;line-height:1.6;color:#b9c6de;max-width:min(500px,94vw)}
+.howto b{color:#7dd3fc}
+.total-stars{font-size:15px;font-weight:700;letter-spacing:1px;margin-top:8px;color:#fde68a}
+.credit{font-size:11.5px;color:#5f6f8f;letter-spacing:2px;margin:10px 0 12px}
 .topbar{width:100%;display:flex;align-items:center;gap:10px;padding:10px 2px 4px}
-.topbar h2{flex:1;text-align:center;margin:0;font-size:26px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.5)}
-.icon-btn{appearance:none;border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.32);color:#fff;cursor:pointer;
-width:44px;height:44px;border-radius:14px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-.icon-btn:active{transform:scale(.94)}
-#levelScroll{flex:1;overflow-y:auto;width:100%;padding:4px 2px 16px;scrollbar-width:none}
+.topbar h2{flex:1;text-align:center;margin:0;font-size:21px;font-weight:800;letter-spacing:3px}
+.icon-btn{appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dbe7fa;cursor:pointer;
+width:42px;height:42px;border-radius:13px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.icon-btn:active{transform:scale(.93)}
+#levelScroll{flex:1;overflow-y:auto;width:100%;padding:4px 2px 18px;scrollbar-width:none;touch-action:pan-y}
 #levelScroll::-webkit-scrollbar{display:none}
-.theme-head{font-size:17px;font-weight:900;margin:14px 4px 8px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.lvl{appearance:none;border:none;cursor:pointer;font-family:inherit;color:#fff;border-radius:16px;padding:10px 2px 8px;
-background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.12));border:1.5px solid rgba(255,255,255,.4);
-box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.45);font-weight:900;font-size:20px}
-.lvl:active{transform:scale(.95)}
-.lvl .st{display:block;font-size:13px;letter-spacing:2px;color:#fde047;text-shadow:0 1px 2px rgba(0,0,0,.6);min-height:16px}
-.lvl.locked{opacity:.45;cursor:default;filter:grayscale(.7)}
-/* Game HUD — small, dimmed, corners only */
-#hud{width:100%;display:flex;align-items:center;gap:8px;padding:8px 2px 2px}
-#hud .pill{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.28);border-radius:999px;
-padding:6px 13px;font-size:14px;font-weight:800;opacity:.92;white-space:nowrap}
+.chap-head{display:flex;align-items:baseline;gap:9px;margin:18px 4px 9px}
+.chap-head .dot{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac);align-self:center;flex:none}
+.chap-head b{font-size:16px;letter-spacing:2.4px;color:#eef3ff}
+.chap-head span{font-size:12px;color:#7d8dab;letter-spacing:1px}
+.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.lvl{appearance:none;cursor:pointer;font-family:inherit;color:#e8ecf4;border-radius:14px;padding:9px 2px 7px;position:relative;
+background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 5px 12px rgba(0,0,0,.35);font-weight:800;font-size:18px}
+.lvl:active{transform:scale(.94)}
+.lvl .st{display:block;font-size:12px;letter-spacing:2px;color:#fde047;min-height:15px;text-shadow:0 0 8px rgba(253,224,71,.55)}
+.lvl .tm{position:absolute;top:4px;right:6px;font-size:10px;color:#7dd3fc}
+.lvl.locked{opacity:.38;cursor:default;filter:grayscale(.8)}
+#hud{width:100%;display:flex;align-items:center;gap:7px;padding:8px 0 2px}
+#hud .pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;
+padding:5px 11px;font-size:12.5px;font-weight:700;letter-spacing:.6px;color:#aebdd8;white-space:nowrap}
+#hud .pill b{color:#eef3ff}
+#hud .pill.warn{color:#fca5a5;border-color:rgba(248,113,113,.5)}
 #hud .spacer{flex:1}
-#boardWrap{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;padding:4px 0}
+#boardWrap{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;padding:4px 0;touch-action:none}
 #board{position:relative}
-.tile{position:absolute;appearance:none;font-family:inherit;cursor:pointer;padding:0;
-background:linear-gradient(180deg,#fffdf4,#fdeec9);border:2.5px solid var(--tc,#f59e0b);border-radius:18%;
+.tile{position:absolute;appearance:none;font-family:inherit;cursor:pointer;padding:0;color:var(--tc);
+background:linear-gradient(160deg,#232c4d 0%,#151c34 60%,#10162a 100%);border:1.5px solid var(--tc);border-radius:16%;
 display:flex;align-items:center;justify-content:center;line-height:1;
-box-shadow:inset 0 -5px 8px rgba(0,0,0,.14),inset 0 5px 7px rgba(255,255,255,.85),0 4px 7px rgba(0,0,0,.42);
-transition:filter .18s,transform .12s}
-.tile.free:active{transform:scale(.92)}
-.tile.covered{filter:brightness(.68) saturate(.65);cursor:default}
+box-shadow:0 0 12px -3px var(--tc),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.45),var(--depth,0 5px 9px rgba(0,0,0,.55));
+transition:filter .18s,transform .12s;text-shadow:0 0 10px var(--tc)}
+.tile.free:active{transform:scale(.9)}
+.tile.covered{filter:brightness(.5) saturate(.55);cursor:default}
+.tile.blocked{filter:brightness(.7) saturate(.7)}
+.tile .bdg{position:absolute;top:2px;right:3px;font-size:10px;font-weight:800;color:#fde68a;background:rgba(0,0,0,.55);
+border:1px solid rgba(253,230,138,.55);border-radius:999px;padding:1px 5px;text-shadow:none;display:flex;align-items:center;gap:2px}
+.tile.fog{color:#8ea3c4;border-color:rgba(148,163,196,.55);background:linear-gradient(160deg,#2a3352,#171e38);text-shadow:0 0 12px rgba(148,163,196,.8)}
 .tile.hint{animation:hintPulse .45s ease-in-out 3;z-index:99!important}
-@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16);filter:brightness(1.25)}}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.17);filter:brightness(1.5)}}
 .tile.shake{animation:shake .3s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.fly{position:fixed;z-index:200;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;
-background:linear-gradient(180deg,#fffdf4,#fdeec9);border:2.5px solid var(--tc,#f59e0b);border-radius:18%;
-box-shadow:0 8px 16px rgba(0,0,0,.45);transition:all .26s ease-in-out}
-/* Tray + controls */
-#tray{display:flex;gap:6px;justify-content:center;padding:8px 10px;margin:2px 0 4px;width:min(560px,98vw);
-background:rgba(0,0,0,.38);border:1.5px solid rgba(255,255,255,.32);border-radius:20px}
-.slot{flex:1;aspect-ratio:.86;max-width:64px;border-radius:14px;border:2px dashed rgba(255,255,255,.35);
-display:flex;align-items:center;justify-content:center;line-height:1;background:rgba(255,255,255,.06)}
-.slot.full{border-style:solid;border-color:var(--tc,#f59e0b);background:linear-gradient(180deg,#fffdf4,#fdeec9);
-box-shadow:inset 0 -4px 7px rgba(0,0,0,.14),0 3px 6px rgba(0,0,0,.35);animation:pop .22s}
-.slot.danger{border-color:#f87171}
+.fly{position:fixed;z-index:200;pointer-events:none;display:flex;align-items:center;justify-content:center;line-height:1;color:var(--tc);
+background:linear-gradient(160deg,#232c4d,#10162a);border:1.5px solid var(--tc);border-radius:16%;
+box-shadow:0 0 16px -2px var(--tc),0 12px 22px rgba(0,0,0,.6);text-shadow:0 0 10px var(--tc);transition:all .26s cubic-bezier(.3,.7,.3,1)}
+#trayWrap{position:relative;width:min(560px,98vw)}
+#floater{position:absolute;right:8px;top:-24px;font-size:15px;font-weight:800;color:#7dd3fc;opacity:0;pointer-events:none;text-shadow:0 0 10px rgba(56,189,248,.8)}
+#floater.go{animation:floatUp .9s ease-out}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+#tray{display:flex;gap:6px;justify-content:center;padding:8px 10px;margin:2px 0 4px;width:100%;
+background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}
+#tray.flash{animation:trayFlash .4s}
+@keyframes trayFlash{0%{box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}35%{box-shadow:0 0 26px 2px rgba(125,211,252,.75)}100%{box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}}
+.slot{flex:1;aspect-ratio:.88;max-width:64px;border-radius:13px;border:1.5px dashed rgba(255,255,255,.22);color:var(--tc,#fff);
+display:flex;align-items:center;justify-content:center;line-height:1;background:rgba(255,255,255,.03)}
+.slot.full{border-style:solid;border-color:var(--tc);background:linear-gradient(160deg,#232c4d,#10162a);
+box-shadow:0 0 12px -3px var(--tc),inset 0 1px 0 rgba(255,255,255,.2);animation:pop .22s;text-shadow:0 0 10px var(--tc)}
+.slot.danger{border-color:rgba(248,113,113,.65)}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
-#controls{display:flex;gap:10px;padding:2px 0 10px}
-.ctl{appearance:none;border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.32);color:#fff;cursor:pointer;
-font-family:inherit;font-weight:800;font-size:16px;border-radius:16px;padding:12px 24px}
-.ctl:active{transform:scale(.95)}
-.ctl:disabled{opacity:.4;cursor:default}
-/* Overlays: pause / win / lose only — never during play */
-.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,10,24,.62);z-index:300;padding:16px}
+#controls{display:flex;gap:9px;padding:4px 0 10px;flex-wrap:wrap;justify-content:center}
+.ctl{appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dbe7fa;cursor:pointer;
+font-family:inherit;font-weight:700;font-size:14.5px;letter-spacing:.5px;border-radius:14px;padding:11px 17px}
+.ctl:active{transform:scale(.94)}
+.ctl:disabled{opacity:.35;cursor:default}
+.ctl .n{color:#7dd3fc;font-size:12.5px}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,6,14,.72);z-index:300;padding:16px}
 .overlay.on{display:flex}
-.card{background:linear-gradient(180deg,#134e4a,#0f2e3d);border:2px solid rgba(255,255,255,.35);border-radius:26px;
-padding:26px 28px;text-align:center;max-width:min(420px,94vw);width:100%;box-shadow:0 20px 50px rgba(0,0,0,.55);animation:cardIn .25s}
-@keyframes cardIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-.card h2{margin:0 0 6px;font-size:32px;font-weight:900}
-.card p{margin:4px 0 10px;font-size:16px;opacity:.95;line-height:1.5}
-.big-stars{font-size:46px;letter-spacing:8px;color:#fde047;text-shadow:0 3px 8px rgba(0,0,0,.55);margin:4px 0}
-.big-stars .off{color:rgba(255,255,255,.28);text-shadow:none}
+.card{background:linear-gradient(170deg,#182040,#0d1328);border:1px solid rgba(125,211,252,.35);border-radius:24px;
+padding:26px;text-align:center;max-width:min(420px,94vw);width:100%;box-shadow:0 0 40px -8px rgba(56,189,248,.5),0 24px 50px rgba(0,0,0,.6);animation:cardIn .25s}
+@keyframes cardIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.card h2{margin:0 0 6px;font-size:29px;font-weight:800;letter-spacing:2px}
+.card p{margin:4px 0 10px;font-size:15px;color:#b9c6de;line-height:1.55}
+.big-stars{font-size:44px;letter-spacing:8px;color:#fde047;text-shadow:0 0 18px rgba(253,224,71,.65);margin:4px 0}
+.big-stars .off{color:rgba(255,255,255,.2);text-shadow:none}
 .card .btn{display:block;margin:9px auto;width:min(300px,84vw)}
 </style>
 </head>
 <body>
 <div id="app">
-
-  <!-- MENU -->
   <section id="scrMenu" class="screen on">
     <div class="badge" aria-label="NoPop">
-      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="5" fill="#fff"/><rect x="5" y="9" width="30" height="7" rx="3.5" fill="#f59e0b"/><circle cx="20" cy="20" r="16" fill="none" stroke="#ef4444" stroke-width="4"/><line x1="9" y1="31" x2="31" y2="9" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/></svg>
-      <b>NoPop</b><span>No ads. No popups. Just play.</span>
+      <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="5" fill="#e8ecf4"/><rect x="5" y="9" width="30" height="7" rx="3.5" fill="#38bdf8"/><circle cx="20" cy="20" r="16" fill="none" stroke="#f43f5e" stroke-width="4"/><line x1="9" y1="31" x2="31" y2="9" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/></svg>
+      <b>NOPOP</b><span>AD-FREE GAMES AND APPS · No ads. No popups. Just play.</span>
     </div>
-    <h1 class="title">Tile Trio</h1>
-    <div class="sub">Tap three matching tiles into the tray to clear them!</div>
-    <div class="trio-row" aria-hidden="true"><i>🍎</i><i>🦊</i><i>🚀</i></div>
-    <div class="total-stars" id="menuStars">★ 0 / 90</div>
-    <button class="btn" id="btnPlay">▶ Play</button>
-    <button class="btn alt" id="btnLevels">Levels</button>
+    <h1 class="title">TILE<br>TRIO</h1>
+    <div class="sub">A triple-tile puzzle of stacked glyphs.<br>60 levels · 6 chapters · a daily challenge.</div>
+    <div class="trio-row" aria-hidden="true"><i style="--tc:#22d3ee">◆</i><i style="--tc:#f472b6">✦</i><i style="--tc:#a3e635">▲</i></div>
+    <div class="total-stars" id="menuStars">★ 0 / 180</div>
+    <button class="btn" id="btnPlay">▶&nbsp; PLAY</button>
+    <button class="btn daily" id="btnDaily">◆&nbsp; DAILY CHALLENGE</button>
+    <button class="btn alt" id="btnLevels">LEVELS</button>
     <div class="howto">
-      <b>How to play:</b> tap a bright tile that isn't covered by another tile.
-      It hops into the tray below. Get <b>three of a kind</b> in the tray and they
-      clear away. Clear every tile to win — but if the tray fills all
-      <b>7 slots</b>, the level ends. Undo and hints are always free!
+      <b>How to play:</b> tap an uncovered glyph to send it to the 7-slot tray.
+      Three of a kind clear — chain quick clears for combo multipliers.
+      Fill the tray and the level ends. Watch for <b>fog</b> tiles (hidden until
+      uncovered), <b>locked</b> tiles (open after enough triples) and
+      <b>chained</b> tiles (take the linked partner first). Undo ×3, shuffle ×2,
+      hints ×3 per level. Every board is guaranteed solvable.
     </div>
+    <div class="credit">BY MAXIMOZZILLA · NOPOP</div>
   </section>
 
-  <!-- LEVEL SELECT -->
   <section id="scrLevels" class="screen">
     <div class="topbar">
       <button class="icon-btn" id="btnLevelsBack" aria-label="Back">←</button>
-      <h2>Choose a level</h2>
-      <span style="width:44px"></span>
+      <h2>LEVELS</h2>
+      <span style="width:42px"></span>
     </div>
     <div id="levelScroll"></div>
   </section>
 
-  <!-- GAME -->
   <section id="scrGame" class="screen">
     <div id="hud">
-      <button class="icon-btn" id="btnPause" aria-label="Pause">⏸</button>
-      <span class="pill" id="hudLevel">Level 1</span>
+      <button class="icon-btn" id="btnPause" aria-label="Pause">❚❚</button>
+      <span class="pill" id="hudLevel"><b>Level 1</b></span>
+      <span class="pill" id="hudScore">0</span>
       <span class="spacer"></span>
-      <span class="pill" id="hudLeft">Tiles left: 0</span>
-      <button class="icon-btn" id="btnMute" aria-label="Sound on or off">🔊</button>
+      <span class="pill" id="hudTime" style="display:none">0:00</span>
+      <span class="pill" id="hudLeft">Tiles 0</span>
+      <button class="icon-btn" id="btnMute" aria-label="Sound on or off">♪</button>
     </div>
     <div id="boardWrap"><div id="board"></div></div>
-    <div id="tray" aria-label="Tray"></div>
+    <div id="trayWrap"><div id="floater"></div><div id="tray" aria-label="Tray"></div></div>
     <div id="controls">
-      <button class="ctl" id="btnUndo">↩ Undo</button>
-      <button class="ctl" id="btnHint">💡 Hint</button>
-      <button class="ctl" id="btnRestart">⟳ Restart</button>
+      <button class="ctl" id="btnUndo">↩ Undo <span class="n" id="nUndo"></span></button>
+      <button class="ctl" id="btnShuffle">⇄ Shuffle <span class="n" id="nShuffle"></span></button>
+      <button class="ctl" id="btnHint">◎ Hint <span class="n" id="nHint"></span></button>
+      <button class="ctl" id="btnRestart" aria-label="Restart">⟳</button>
     </div>
   </section>
 </div>
 
-<!-- PAUSE (only when pause is tapped) -->
 <div class="overlay" id="ovPause">
   <div class="card">
-    <h2>Paused</h2>
+    <h2>PAUSED</h2>
     <p id="pauseInfo">Level 1</p>
-    <button class="btn" id="btnResume">▶ Keep playing</button>
-    <button class="btn alt" id="btnPauseRestart">⟳ Restart level</button>
-    <button class="btn alt" id="btnPauseLevels">Levels</button>
-    <button class="btn alt" id="btnPauseMenu">Menu</button>
+    <button class="btn" id="btnResume">▶&nbsp; KEEP PLAYING</button>
+    <button class="btn alt" id="btnPauseRestart">⟳&nbsp; RESTART LEVEL</button>
+    <button class="btn alt" id="btnPauseLevels">LEVELS</button>
+    <button class="btn alt" id="btnPauseMenu">MENU</button>
   </div>
 </div>
 
-<!-- WIN / LOSE (only after the level ends) -->
 <div class="overlay" id="ovEnd">
   <div class="card">
-    <h2 id="endTitle">Level complete!</h2>
+    <h2 id="endTitle">LEVEL CLEAR</h2>
     <div class="big-stars" id="endStars"></div>
     <p id="endText"></p>
-    <button class="btn" id="btnNext">Next level ▶</button>
-    <button class="btn alt" id="btnEndUndo">↩ Undo last move</button>
-    <button class="btn alt" id="btnRetry">⟳ Play again</button>
-    <button class="btn alt" id="btnEndLevels">Levels</button>
-    <button class="btn alt" id="btnEndMenu">Menu</button>
+    <button class="btn" id="btnNext">NEXT LEVEL ▶</button>
+    <button class="btn alt" id="btnEndUndo">↩&nbsp; UNDO LAST MOVE</button>
+    <button class="btn alt" id="btnRetry">⟳&nbsp; PLAY AGAIN</button>
+    <button class="btn alt" id="btnEndLevels">LEVELS</button>
+    <button class="btn alt" id="btnEndMenu">MENU</button>
   </div>
 </div>
 
 <script>
 "use strict";
 /* ================= PURE-START =================
-   Pure game logic: no DOM, no localStorage. Testable in Node. */
-var THEMES = [
-  { name: "Food Feast", tiles: [
-    ["🍎","Apple","#ef4444"],["🍐","Pear","#84cc16"],["🍋","Lemon","#eab308"],
-    ["🍇","Grapes","#a855f7"],["🍓","Strawberry","#ec4899"],["🍒","Cherries","#dc2626"],
-    ["🍑","Peach","#fb923c"],["🥝","Kiwi","#65a30d"],["🍍","Pineapple","#f59e0b"],
-    ["🥕","Carrot","#f97316"],["🌽","Corn","#facc15"],["🧀","Cheese","#eab308"] ] },
-  { name: "Animal Friends", tiles: [
-    ["🦊","Fox","#f97316"],["🐼","Panda","#64748b"],["🐸","Frog","#22c55e"],
-    ["🦉","Owl","#92400e"],["🐢","Turtle","#16a34a"],["🦋","Butterfly","#38bdf8"],
-    ["🐙","Octopus","#e879f9"],["🦁","Lion","#d97706"],["🐷","Pig","#f9a8d4"],
-    ["🐵","Monkey","#b45309"],["🦄","Unicorn","#c084fc"],["🐳","Whale","#2563eb"] ] },
-  { name: "Space Voyage", tiles: [
-    ["🚀","Rocket","#ef4444"],["🪐","Planet","#f59e0b"],["⭐","Star","#facc15"],
-    ["🌙","Moon","#fde68a"],["☄️","Comet","#38bdf8"],["👽","Alien","#4ade80"],
-    ["🛸","Saucer","#94a3b8"],["🔭","Telescope","#818cf8"],["🌍","Earth","#22c55e"],
-    ["☀️","Sun","#fb923c"],["🌈","Rainbow","#ec4899"],["⚡","Bolt","#eab308"] ] }
+   Pure game logic: no DOM, no localStorage. Testable in Node.
+   Solvability is constructive: tiles get a known-good removal order
+   (top layer first, shuffled within a layer). Kinds are assigned along
+   that order in interleaved triples, so following the order never puts
+   more than 4 tiles in the 7-slot tray. Fog / locked / chained specials
+   are assigned consistently with that order, so it stays a solution. */
+
+/* 14 glyph kinds: distinct shape AND colour, so kinds stay tellable
+   apart for colour-blind players. [glyph, name, neon colour] */
+var GLYPHS = [
+  ["◆","Diamond","#22d3ee"],["▲","Triangle","#a3e635"],["●","Orb","#f472b6"],
+  ["■","Square","#fbbf24"],["✦","Spark","#c084fc"],["♠","Spade","#34d399"],
+  ["✚","Cross","#f87171"],["◎","Ring","#60a5fa"],["☾","Crescent","#fde68a"],
+  ["♞","Knight","#e879f9"],["♜","Rook","#94a3b8"],["⚙","Gear","#fb923c"],
+  ["♥","Heart","#2dd4bf"],["✖","X","#f43f5e"]
 ];
-var TRAY_SIZE = 7, TOTAL_LEVELS = 30;
+var CHAPTERS = [
+  { name:"Neon Grid", accent:"#22d3ee" }, { name:"Obsidian", accent:"#a78bfa" },
+  { name:"Circuit",   accent:"#34d399" }, { name:"Eclipse",  accent:"#fbbf24" },
+  { name:"Prism",     accent:"#f472b6" }, { name:"Void",     accent:"#818cf8" }
+];
+var TRAY_SIZE = 7, TOTAL_LEVELS = 60;
+var LIMITS = { undo:3, shuffle:2, hint:3 };
+var COMBO_WINDOW_MS = 4000;
 
 function mulberry32(seed) {
   var a = seed >>> 0;
@@ -217,55 +235,83 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function shuffle(rng, arr) {
+function shuffleArr(rng, arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
     var j = Math.floor(rng() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
   }
   return a;
 }
-function levelParams(n) { /* n: 1..30 */
-  var theme = Math.floor((n - 1) / 10);
-  var triples = 6 + Math.round((n - 1) * 24 / 29);          /* 6 → 30 triples (18 → 90 tiles) */
-  var types = Math.min(10, 4 + Math.floor((n - 1) / 4));    /* 4 → 10 kinds */
-  var layers = 2 + Math.floor((n - 1) / 8);                 /* 2 → 5 layers */
-  var cols = 6;
-  var rows = Math.max(4, Math.min(9, Math.round(triples * 3 / (cols * layers * 0.8))));
-  return { level: n, theme: theme, themeName: THEMES[theme].name,
-           triples: triples, types: types, layers: layers, cols: cols, rows: rows };
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function levelParams(n) { /* n: 1..60 */
+  n = clamp(Math.floor(n) || 1, 1, TOTAL_LEVELS);
+  var chapter = Math.floor((n - 1) / 10);
+  var t = (n - 1) / (TOTAL_LEVELS - 1);
+  var triples = 8 + Math.round(t * 24);              /* 24 -> 96 tiles */
+  var kinds = 6 + Math.round(t * 8);                 /* 6 -> 14 kinds */
+  var layers = 3 + Math.round(t * 3);                /* 3 -> 6 layers */
+  var timed = (n % 5 === 0);                         /* every 5th level */
+  return {
+    level:n, chapter:chapter, chapterName:CHAPTERS[chapter].name,
+    accent:CHAPTERS[chapter].accent, triples:triples, kinds:kinds,
+    layers:layers, cols:6, rows:(triples * 3 <= 42 ? 6 : 7),
+    timed:timed, timeLimit: timed ? Math.round(triples * 3 * 2.4 + 30) : 0,
+    parSec: Math.round(triples * 3 * 2.2),
+    fog:   chapter >= 1 ? Math.min(4 + chapter * 3, Math.floor(triples / 2)) : 0,
+    locks: chapter >= 2 ? 2 + (chapter - 2) * 2 : 0,
+    chains:chapter >= 3 ? 2 + (chapter - 3) * 2 : 0,
+    seed: 7000 + n * 104729
+  };
 }
-/* Type sequence for a known-good removal order (top layer first).
-   Triples are interleaved in pairs (A A B A B B etc.) so following this
-   order never puts more than 5 tiles in the tray and ends empty —
-   every level is guaranteed solvable. */
-function typeSequence(rng, triples, types) {
-  var kinds = [], last = -1;
-  for (var i = 0; i < triples; i++) {
+function dailySeed(dateStr) { /* "YYYY-MM-DD" -> stable seed */
+  var h = 2166136261, s = "tile-trio-daily-" + dateStr;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function dailyParams(dateStr) {
+  var seed = dailySeed(dateStr);
+  var chapter = seed % 6;
+  return {
+    level:0, daily:true, date:dateStr, chapter:chapter,
+    chapterName:"Daily Challenge", accent:CHAPTERS[chapter].accent,
+    triples:20, kinds:11, layers:5, cols:6, rows:7,
+    timed:false, timeLimit:0, parSec:132, fog:8, locks:4, chains:3, seed:seed
+  };
+}
+
+/* Kind sequence for a known-good removal order. Triples are interleaved
+   in pairs (A A B A B B style) so the tray peaks at 4 and ends empty. */
+function kindSequence(rng, triples, kinds) {
+  var seqKinds = [], last = -1, i, k;
+  for (i = 0; i < triples; i++) {
     var pool = [];
-    for (var k = 0; k < types; k++) if (k !== last) pool.push(k);
+    for (k = 0; k < kinds; k++) if (k !== last) pool.push(k);
     last = pool[Math.floor(rng() * pool.length)];
-    kinds.push(last);
+    seqKinds.push(last);
   }
-  var patterns = [[0,0,1,0,1,1],[0,1,1,0,1,0],[0,1,0,1,0,1],[1,1,0,1,0,0]];
-  var seq = [];
-  for (var p = 0; p + 1 < kinds.length; p += 2) {
+  return interleaveTriples(rng, seqKinds);
+}
+function interleaveTriples(rng, seqKinds) {
+  var patterns = [[0,0,1,0,1,1],[0,1,1,0,1,0],[0,1,0,1,0,1],[1,1,0,1,0,0],[0,1,1,1,0,0],[1,0,0,0,1,1]];
+  var seq = [], p, q;
+  for (p = 0; p + 1 < seqKinds.length; p += 2) {
     var pat = patterns[Math.floor(rng() * patterns.length)];
-    for (var q = 0; q < 6; q++) seq.push(kinds[p + pat[q]]);
+    for (q = 0; q < 6; q++) seq.push(seqKinds[p + pat[q]]);
   }
-  if (kinds.length % 2 === 1) { var z = kinds[kinds.length - 1]; seq.push(z, z, z); }
+  if (seqKinds.length % 2 === 1) { var z = seqKinds[seqKinds.length - 1]; seq.push(z, z, z); }
   return seq;
 }
-function genLevel(n) {
-  var prm = levelParams(n);
-  var rng = mulberry32(1000 + n * 7919);
-  var total = prm.triples * 3;
-  /* distribute tiles over layers, slightly fewer on top */
-  var weights = [], wsum = 0, L;
-  for (L = 0; L < prm.layers; L++) { var w = prm.layers - L * 0.55; weights.push(w); wsum += w; }
-  var counts = weights.map(function (w) { return Math.max(3, Math.round(total * w / wsum)); });
-  var diff = total - counts.reduce(function (a, b) { return a + b; }, 0);
-  counts[0] += diff;
-  var placed = []; /* bottom → top placement order */
+
+function genBoard(prm) {
+  var rng = mulberry32(prm.seed);
+  var total = prm.triples * 3, L, i;
+  /* distribute tiles over layers, fewer on top */
+  var weights = [], wsum = 0;
+  for (L = 0; L < prm.layers; L++) { var w = prm.layers - L * 0.5; weights.push(w); wsum += w; }
+  var counts = weights.map(function (w2) { return Math.max(3, Math.round(total * w2 / wsum)); });
+  counts[0] += total - counts.reduce(function (a, b) { return a + b; }, 0);
+  var placed = [];
   for (L = 0; L < prm.layers; L++) {
     var off = (L % 2) * 0.5, cand = [], c, r;
     for (c = 0; c < prm.cols; c++) for (r = 0; r < prm.rows; r++) {
@@ -273,31 +319,81 @@ function genLevel(n) {
       var overlapsBelow = placed.some(function (t) {
         return t.z === L - 1 && Math.abs(t.x - x) < 0.95 && Math.abs(t.y - y) < 0.95;
       });
-      if (L > 0 && overlapsBelow) score += 0.85;             /* prefer covering the layer below */
+      if (L > 0 && overlapsBelow) score += 0.85;
       var dc = Math.abs(c - (prm.cols - 1) / 2) + Math.abs(r - (prm.rows - 1) / 2);
-      score -= dc * 0.045;                                   /* cluster toward the middle */
-      cand.push({ x: x, y: y, z: L, score: score });
+      score -= dc * 0.045;
+      cand.push({ x:x, y:y, z:L, score:score });
     }
     cand.sort(function (a, b) { return b.score - a.score; });
     var take = Math.min(counts[L], cand.length);
-    for (var i = 0; i < take; i++) placed.push({ x: cand[i].x, y: cand[i].y, z: L });
+    for (i = 0; i < take; i++) placed.push({ x:cand[i].x, y:cand[i].y, z:L });
   }
-  /* If slot limits ever trimmed the pile, top up on the top layer grid. */
   var guard = 0;
-  while (placed.length < total && guard++ < 500) {
+  while (placed.length < total && guard++ < 800) {
     var gx = Math.floor(rng() * prm.cols) + ((prm.layers - 1) % 2) * 0.5;
     var gy = Math.floor(rng() * prm.rows) + ((prm.layers - 1) % 2) * 0.5;
     var dup = placed.some(function (t) { return t.z === prm.layers - 1 && t.x === gx && t.y === gy; });
-    if (!dup) placed.push({ x: gx, y: gy, z: prm.layers - 1 });
+    if (!dup) placed.push({ x:gx, y:gy, z:prm.layers - 1 });
   }
-  var seq = typeSequence(rng, prm.triples, prm.types);
   var tiles = placed.map(function (t, idx) {
-    /* removal order = reverse placement (top first); assign types along it */
-    return { id: idx, type: seq[placed.length - 1 - idx], x: t.x, y: t.y, z: t.z, gone: false };
+    return { id:idx, type:0, x:t.x, y:t.y, z:t.z, gone:false,
+             fog:false, lock:0, chain:-1, anchor:false };
   });
-  return { level: n, theme: prm.theme, themeName: prm.themeName, cols: prm.cols,
-           rows: prm.rows, layers: prm.layers, tiles: tiles, total: tiles.length };
+  /* known-good removal order: top layer first, shuffled within a layer.
+     A tile is always uncovered by the time its turn comes, because every
+     tile covering it sits on a higher layer and leaves earlier. */
+  var order = [];
+  for (L = prm.layers - 1; L >= 0; L--) {
+    var inLayer = tiles.filter(function (t) { return t.z === L; }).map(function (t) { return t.id; });
+    order = order.concat(shuffleArr(rng, inLayer));
+  }
+  var seq = kindSequence(rng, prm.triples, prm.kinds);
+  order.forEach(function (id, idx) { tiles[id].type = seq[idx]; });
+  assignSpecials(rng, prm, tiles, order);
+  return { tiles:tiles, solution:order, total:tiles.length };
 }
+
+function assignSpecials(rng, prm, tiles, order) {
+  var total = tiles.length;
+  var posInOrder = {};
+  order.forEach(function (id, idx) { posInOrder[id] = idx; });
+  function freeAtStart(t) {
+    return !tiles.some(function (o) {
+      return o.z > t.z && Math.abs(o.x - t.x) < 0.95 && Math.abs(o.y - t.y) < 0.95;
+    });
+  }
+  var used = {};
+  /* Locked: late in the solution; unlock count safely below the number
+     of triples the solution has cleared by then (~1 per 3 tiles). */
+  var lockCand = shuffleArr(rng, order.filter(function (id) { return posInOrder[id] > total * 0.35; }));
+  for (var i = 0; i < Math.min(prm.locks, lockCand.length); i++) {
+    var lt = tiles[lockCand[i]];
+    lt.lock = Math.max(1, Math.floor(posInOrder[lt.id] / 6) - 1);
+    used[lt.id] = true;
+  }
+  /* Chained: partner leaves well before the chained tile in the solution. */
+  var chainCand = shuffleArr(rng, order.filter(function (id) {
+    return posInOrder[id] > total * 0.4 && !used[id];
+  }));
+  var made = 0;
+  for (i = 0; i < chainCand.length && made < prm.chains; i++) {
+    var bt = tiles[chainCand[i]];
+    var partners = order.filter(function (id) {
+      return posInOrder[id] < posInOrder[bt.id] - 8 && !used[id] && tiles[id].lock === 0;
+    });
+    if (!partners.length) continue;
+    var partner = tiles[partners[Math.floor(rng() * partners.length)]];
+    bt.chain = partner.id; partner.anchor = true;
+    used[bt.id] = true; used[partner.id] = true; made++;
+  }
+  /* Fog: covered at the start, so the kind is genuinely hidden until
+     the tiles above it are gone. No effect on solvability. */
+  var fogCand = shuffleArr(rng, tiles.filter(function (t) {
+    return !used[t.id] && t.z < prm.layers - 1 && !freeAtStart(t);
+  }).map(function (t) { return t.id; }));
+  for (i = 0; i < Math.min(prm.fog, fogCand.length); i++) tiles[fogCand[i]].fog = true;
+}
+
 function isFree(state, tile) {
   if (tile.gone) return false;
   return !state.tiles.some(function (o) {
@@ -305,107 +401,292 @@ function isFree(state, tile) {
       Math.abs(o.x - tile.x) < 0.95 && Math.abs(o.y - tile.y) < 0.95;
   });
 }
-function createGame(n) {
-  var lv = genLevel(n);
-  return { level: n, theme: lv.theme, themeName: lv.themeName, cols: lv.cols, rows: lv.rows,
-           tiles: lv.tiles, total: lv.total, tray: [], moves: 0, undos: 0, hints: 0,
-           status: "playing", history: [] };
+function blockReason(state, tile) { /* null = tappable */
+  if (tile.gone) return "gone";
+  if (!isFree(state, tile)) return "covered";
+  if (tile.lock > 0 && state.clearedTriples < tile.lock) return "locked";
+  if (tile.chain >= 0 && !state.tiles[tile.chain].gone) return "chained";
+  return null;
 }
+function isRevealed(state, tile) { return !tile.fog || isFree(state, tile) || tile.gone; }
+
+function createGameFromParams(prm) {
+  var board = genBoard(prm);
+  return {
+    mode: prm.daily ? "daily" : "level",
+    level: prm.level, date: prm.date || null,
+    chapter: prm.chapter, chapterName: prm.chapterName, accent: prm.accent,
+    cols: prm.cols, rows: prm.rows, layers: prm.layers, kinds: prm.kinds,
+    tiles: board.tiles, total: board.total, solution: board.solution,
+    tray: [], moves: 0, score: 0, combo: 0, maxCombo: 0, lastClearAt: -1e9,
+    clearedTriples: 0, undosUsed: 0, shufflesUsed: 0, hintsUsed: 0,
+    timed: !!prm.timed, timeLimit: prm.timeLimit || 0, parSec: prm.parSec,
+    status: "playing", loseReason: null, history: []
+  };
+}
+function createGame(n) { return createGameFromParams(levelParams(n)); }
+function createDaily(dateStr) { return createGameFromParams(dailyParams(dateStr)); }
 function tilesLeft(state) {
   return state.tiles.filter(function (t) { return !t.gone; }).length;
 }
-function tapTile(state, id) {
-  if (state.status !== "playing") return { ok: false, reason: "over" };
-  var tile = state.tiles[id];
-  if (!tile || tile.gone) return { ok: false, reason: "gone" };
-  if (!isFree(state, tile)) return { ok: false, reason: "covered" };
-  state.history.push({
+function assistsUsed(state) { return state.undosUsed + state.shufflesUsed + state.hintsUsed; }
+
+function snapshot(state) {
+  return {
     gone: state.tiles.map(function (t) { return t.gone; }),
-    tray: state.tray.slice(), moves: state.moves
-  });
+    types: state.tiles.map(function (t) { return t.type; }),
+    locks: state.tiles.map(function (t) { return t.lock; }),
+    chains: state.tiles.map(function (t) { return t.chain; }),
+    tray: state.tray.slice(), moves: state.moves, score: state.score,
+    combo: state.combo, maxCombo: state.maxCombo, lastClearAt: state.lastClearAt,
+    clearedTriples: state.clearedTriples, solution: state.solution.slice()
+  };
+}
+function tapTile(state, id, nowMs, elapsedSec) {
+  if (state.status !== "playing") return { ok:false, reason:"over" };
+  var tile = state.tiles[id];
+  if (!tile) return { ok:false, reason:"gone" };
+  var why = blockReason(state, tile);
+  if (why) return { ok:false, reason:why };
+  state.history.push(snapshot(state));
+  if (state.history.length > 40) state.history.shift();
   tile.gone = true;
   state.moves++;
-  /* insert grouped next to the same kind already in the tray */
-  var at = state.tray.length;
-  for (var i = state.tray.length - 1; i >= 0; i--) {
+  state.score += 10;
+  var at = state.tray.length, i;
+  for (i = state.tray.length - 1; i >= 0; i--) {
     if (state.tiles[state.tray[i]].type === tile.type) { at = i + 1; break; }
   }
   state.tray.splice(at, 0, id);
   var same = state.tray.filter(function (tid) { return state.tiles[tid].type === tile.type; });
-  var cleared = false;
+  var cleared = false, gained = 10;
   if (same.length === 3) {
     state.tray = state.tray.filter(function (tid) { return state.tiles[tid].type !== tile.type; });
     cleared = true;
+    state.clearedTriples++;
+    var now = (typeof nowMs === "number") ? nowMs : 0;
+    state.combo = (now - state.lastClearAt <= COMBO_WINDOW_MS) ? state.combo + 1 : 1;
+    state.lastClearAt = now;
+    if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+    var mult = 1 + (state.combo - 1) * 0.5;
+    gained += Math.round(100 * mult);
+    state.score += Math.round(100 * mult);
   }
-  if (tilesLeft(state) === 0 && state.tray.length === 0) state.status = "won";
-  else if (state.tray.length >= TRAY_SIZE) state.status = "lost";
-  return { ok: true, cleared: cleared, status: state.status };
+  if (tilesLeft(state) === 0 && state.tray.length === 0) {
+    state.status = "won";
+    if (state.timed && typeof elapsedSec === "number") {
+      var bonus = Math.max(0, Math.round(state.timeLimit - elapsedSec)) * 5;
+      state.score += bonus; gained += bonus; state.timeBonus = bonus;
+    }
+  } else if (state.tray.length >= TRAY_SIZE) {
+    state.status = "lost"; state.loseReason = "tray";
+  }
+  return { ok:true, cleared:cleared, combo:state.combo, gained:gained, status:state.status };
+}
+function checkTimeout(state, elapsedSec) {
+  if (state.status === "playing" && state.timed && elapsedSec >= state.timeLimit) {
+    state.status = "lost"; state.loseReason = "time";
+    return true;
+  }
+  return false;
 }
 function undo(state) {
   if (state.status === "won" || state.history.length === 0) return false;
+  if (state.undosUsed >= LIMITS.undo) return false;
   var h = state.history.pop();
-  state.tiles.forEach(function (t, i) { t.gone = h.gone[i]; });
-  state.tray = h.tray; state.moves = h.moves;
-  state.undos++; state.status = "playing";
+  state.tiles.forEach(function (t, i) {
+    t.gone = h.gone[i]; t.type = h.types[i]; t.lock = h.locks[i]; t.chain = h.chains[i];
+  });
+  state.tray = h.tray; state.moves = h.moves; state.score = h.score;
+  state.combo = h.combo; state.maxCombo = h.maxCombo; state.lastClearAt = h.lastClearAt;
+  state.clearedTriples = h.clearedTriples; state.solution = h.solution;
+  state.undosUsed++; state.status = "playing"; state.loseReason = null;
+  return true;
+}
+/* Shuffle reassigns kinds on the remaining board constructively: first
+   the tiles that complete what is already in the tray, then interleaved
+   triples along a fresh top-first order — so the board stays solvable
+   (whenever the tray position itself was still winnable). Locks/chains
+   are re-validated against the new order. */
+function shuffleBoard(state, rng) {
+  if (state.status !== "playing" || state.shufflesUsed >= LIMITS.shuffle) return false;
+  rng = rng || mulberry32((Date.now() % 2147483647) ^ (state.moves * 2654435761));
+  var remaining = state.tiles.filter(function (t) { return !t.gone; });
+  if (remaining.length < 3) return false;
+  var order = [];
+  var maxZ = Math.max.apply(null, remaining.map(function (t) { return t.z; }));
+  for (var L = maxZ; L >= 0; L--) {
+    order = order.concat(shuffleArr(rng,
+      remaining.filter(function (t) { return t.z === L; }).map(function (t) { return t.id; })));
+  }
+  var trayCount = {}, boardCount = {};
+  state.tray.forEach(function (id) {
+    var ty = state.tiles[id].type; trayCount[ty] = (trayCount[ty] || 0) + 1;
+  });
+  remaining.forEach(function (t) { boardCount[t.type] = (boardCount[t.type] || 0) + 1; });
+  var seq = [];
+  /* completing groups first: pairs in tray (need 1) before singles (need 2) */
+  [2, 1].forEach(function (c) {
+    Object.keys(trayCount).forEach(function (ty) {
+      if (trayCount[ty] === c) {
+        for (var i = 0; i < 3 - c; i++) seq.push(+ty);
+        boardCount[ty] -= (3 - c);
+      }
+    });
+  });
+  var tripleKinds = [];
+  Object.keys(boardCount).forEach(function (ty) {
+    for (var i = 0; i < Math.floor(boardCount[ty] / 3); i++) tripleKinds.push(+ty);
+  });
+  tripleKinds = shuffleArr(rng, tripleKinds);
+  seq = seq.concat(interleaveTriples(rng, tripleKinds));
+  if (seq.length !== order.length) return false; /* should not happen */
+  order.forEach(function (id, idx) { state.tiles[id].type = seq[idx]; });
+  var pos = {};
+  order.forEach(function (id, idx) { pos[id] = idx; });
+  remaining.forEach(function (t) {
+    if (t.lock > 0) {
+      var safe = state.clearedTriples + Math.floor(pos[t.id] / 9);
+      if (t.lock > safe) t.lock = Math.max(state.clearedTriples, safe);
+    }
+    if (t.chain >= 0 && !state.tiles[t.chain].gone && pos[t.chain] > pos[t.id]) {
+      t.chain = -1; /* partner would come later now: drop the chain */
+    }
+  });
+  state.solution = order;
+  state.shufflesUsed++;
+  state.history = []; /* kinds changed: old snapshots no longer apply */
   return true;
 }
 function findHint(state) {
-  if (state.status !== "playing") return -1;
-  var free = state.tiles.filter(function (t) { return isFree(state, t); });
+  if (state.status !== "playing" || state.hintsUsed >= LIMITS.hint) return -1;
+  var free = state.tiles.filter(function (t) { return !blockReason(state, t); });
   if (!free.length) return -1;
   var trayCount = {};
   state.tray.forEach(function (id) {
     var ty = state.tiles[id].type; trayCount[ty] = (trayCount[ty] || 0) + 1;
   });
-  var best = -1, bestScore = -1;
+  var best = -1, bestScore = -1e9;
   free.forEach(function (t) {
     var inTray = trayCount[t.type] || 0;
     var freeSame = free.filter(function (o) { return o.type === t.type; }).length;
-    var score = inTray * 10 + freeSame;
+    var score = inTray * 100 + freeSame * 4 + t.z;
+    if (t.fog) score -= 30; /* fog is revealed once free; still prefer known kinds */
     if (score > bestScore) { bestScore = score; best = t.id; }
   });
-  state.hints++;
+  if (best >= 0) state.hintsUsed++;
   return best;
 }
-function starsFor(undos, hints) {
-  var help = undos + hints;
-  if (help === 0) return 3;
-  if (help <= 3) return 2;
+/* Stars: 3 = no assists and a brisk clear (or 25%+ time left on timed
+   levels); 2 = light assists / decent pace; 1 = cleared. */
+function starsFor(o) {
+  var brisk = o.timed
+    ? (o.timeLimit > 0 && (o.timeLimit - o.elapsedSec) >= o.timeLimit * 0.25)
+    : (o.elapsedSec <= o.parSec);
+  if (o.assists === 0 && brisk) return 3;
+  var decent = o.timed ? true : (o.elapsedSec <= o.parSec * 1.9);
+  if (o.assists <= 2 && decent) return 2;
+  if (o.assists === 0) return 2;
   return 1;
 }
-function defaultSave() { return { unlocked: 1, stars: {}, muted: false }; }
+
+/* ---------- Save v2 + migration from v1 ---------- */
+function defaultSave() {
+  return { unlocked:1, stars:{}, muted:false, best:{},
+           daily:{ lastDate:null, streak:0, bestScore:0, bestTimeSec:null, played:0 } };
+}
 function parseSave(raw) {
   var s = defaultSave();
   try {
     var o = typeof raw === "string" ? JSON.parse(raw) : raw;
     if (!o || typeof o !== "object") return s;
-    if (typeof o.unlocked === "number") s.unlocked = Math.max(1, Math.min(TOTAL_LEVELS, Math.floor(o.unlocked)));
+    if (typeof o.unlocked === "number")
+      s.unlocked = clamp(Math.floor(o.unlocked), 1, TOTAL_LEVELS);
     if (o.stars && typeof o.stars === "object") {
       Object.keys(o.stars).forEach(function (k) {
         var v = o.stars[k], n = parseInt(k, 10);
         if (n >= 1 && n <= TOTAL_LEVELS && typeof v === "number")
-          s.stars[n] = Math.max(0, Math.min(3, Math.floor(v)));
+          s.stars[n] = clamp(Math.floor(v), 0, 3);
+      });
+    }
+    if (o.best && typeof o.best === "object") {
+      Object.keys(o.best).forEach(function (k) {
+        var v = o.best[k], n = parseInt(k, 10);
+        if (n >= 1 && n <= TOTAL_LEVELS && typeof v === "number" && v >= 0)
+          s.best[n] = Math.floor(v);
+      });
+    }
+    s.muted = !!o.muted;
+    if (o.daily && typeof o.daily === "object") {
+      var d = o.daily;
+      if (typeof d.lastDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.lastDate)) s.daily.lastDate = d.lastDate;
+      if (typeof d.streak === "number") s.daily.streak = Math.max(0, Math.floor(d.streak));
+      if (typeof d.bestScore === "number") s.daily.bestScore = Math.max(0, Math.floor(d.bestScore));
+      if (typeof d.bestTimeSec === "number") s.daily.bestTimeSec = Math.max(0, Math.floor(d.bestTimeSec));
+      if (typeof d.played === "number") s.daily.played = Math.max(0, Math.floor(d.played));
+    }
+  } catch (e) { /* keep defaults */ }
+  return s;
+}
+/* v1 save {unlocked (<=30), stars, muted} -> v2, carrying progress over.
+   If a v2 save already exists it wins; the v1 key is never wiped. */
+function migrateSave(v2raw, v1raw) {
+  if (v2raw) {
+    try { if (JSON.parse(v2raw)) return parseSave(v2raw); } catch (e) { /* fall through */ }
+  }
+  var s = defaultSave();
+  if (!v1raw) return s;
+  try {
+    var o = typeof v1raw === "string" ? JSON.parse(v1raw) : v1raw;
+    if (!o || typeof o !== "object") return s;
+    if (typeof o.unlocked === "number")
+      s.unlocked = clamp(Math.floor(o.unlocked), 1, TOTAL_LEVELS);
+    if (o.stars && typeof o.stars === "object") {
+      Object.keys(o.stars).forEach(function (k) {
+        var v = o.stars[k], n = parseInt(k, 10);
+        if (n >= 1 && n <= 30 && typeof v === "number")
+          s.stars[n] = clamp(Math.floor(v), 0, 3);
       });
     }
     s.muted = !!o.muted;
   } catch (e) { /* keep defaults */ }
   return s;
 }
-function applyWin(save, level, stars) {
+function applyWin(save, level, stars, score) {
   if (stars > (save.stars[level] || 0)) save.stars[level] = stars;
+  if (typeof score === "number" && score > (save.best[level] || 0)) save.best[level] = score;
   if (level >= save.unlocked && level < TOTAL_LEVELS) save.unlocked = level + 1;
   return save;
 }
 function totalStars(save) {
   return Object.keys(save.stars).reduce(function (a, k) { return a + save.stars[k]; }, 0);
 }
+function prevDateStr(dateStr) {
+  var p = dateStr.split("-").map(Number);
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] - 1));
+  return d.toISOString().slice(0, 10);
+}
+function applyDailyWin(save, dateStr, score, elapsedSec) {
+  var d = save.daily;
+  if (d.lastDate !== dateStr) {
+    d.streak = (d.lastDate === prevDateStr(dateStr)) ? d.streak + 1 : 1;
+    d.lastDate = dateStr;
+    d.played++;
+  }
+  if (score > d.bestScore) d.bestScore = score;
+  if (d.bestTimeSec === null || elapsedSec < d.bestTimeSec) d.bestTimeSec = Math.floor(elapsedSec);
+  return save;
+}
 /* ================= PURE-END ================= */
 
 /* ---------- UI ---------- */
-var SAVE_KEY = "nopop-tile-trio-v1";
-var save = parseSave(localStorage.getItem(SAVE_KEY));
-var game = null, busy = false, hintId = -1;
+var SAVE_KEY = "nopop-tile-trio-v2";
+var OLD_SAVE_KEY = "nopop-tile-trio-v1";
+var save = migrateSave(localStorage.getItem(SAVE_KEY), localStorage.getItem(OLD_SAVE_KEY));
+var game = null, busy = false, hintId = -1, hintTimer = null;
+var startStamp = 0, elapsedBefore = 0, tickTimer = null, paused = false;
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+persist(); /* write migrated v2 save; v1 key left untouched */
 function $(id) { return document.getElementById(id); }
 function show(id) {
   ["scrMenu", "scrLevels", "scrGame"].forEach(function (s) {
@@ -413,6 +694,19 @@ function show(id) {
   });
 }
 function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function todayStr() {
+  var d = new Date();
+  function p(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function elapsedSec() {
+  if (!game) return 0;
+  return elapsedBefore + (paused || game.status !== "playing" ? 0 : (Date.now() - startStamp) / 1000);
+}
+function fmtTime(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+}
 
 /* WebAudio sounds, synthesized — no audio files */
 var audioCtx = null;
@@ -424,35 +718,47 @@ function tone(freq, at, dur, type, vol) {
     var o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = type || "sine"; o.frequency.value = freq;
     var t = audioCtx.currentTime + (at || 0);
-    g.gain.setValueAtTime(vol || 0.16, t);
+    g.gain.setValueAtTime(vol || 0.14, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.16));
     o.connect(g); g.connect(audioCtx.destination);
     o.start(t); o.stop(t + (dur || 0.16) + 0.02);
   } catch (e) {}
 }
-function sndTap() { tone(620, 0, 0.09, "triangle", 0.14); }
-function sndClear() { [660, 880, 1180].forEach(function (f, i) { tone(f, i * 0.07, 0.16, "triangle", 0.16); }); }
-function sndBad() { tone(170, 0, 0.18, "square", 0.07); }
-function sndWin() { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, i * 0.12, 0.26, "triangle", 0.18); }); }
-function sndLose() { [392, 330, 262].forEach(function (f, i) { tone(f, i * 0.16, 0.28, "triangle", 0.15); }); }
+function sndTap() { tone(740, 0, 0.08, "triangle", 0.11); }
+function sndClear(combo) {
+  var base = 620 + Math.min(combo || 1, 8) * 60;
+  [0, 1, 2].forEach(function (i) { tone(base * [1, 1.25, 1.5][i], i * 0.06, 0.17, "triangle", 0.14); });
+}
+function sndBad() { tone(160, 0, 0.16, "square", 0.06); }
+function sndWin() { [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, i * 0.11, 0.28, "triangle", 0.15); }); }
+function sndLose() { [392, 330, 262].forEach(function (f, i) { tone(f, i * 0.16, 0.28, "triangle", 0.13); }); }
 
-function tileFace(theme, type) { return THEMES[theme].tiles[type]; }
+var LOCK_SVG = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="3"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+var CHAIN_SVG = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2.6"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/></svg>';
 
 function renderMenu() {
   $("menuStars").textContent = "★ " + totalStars(save) + " / " + (TOTAL_LEVELS * 3) +
-    "   ·   Level " + save.unlocked + " unlocked";
-  document.body.className = "";
+    "   ·   Level " + save.unlocked + " unlocked" +
+    (save.daily.streak ? "   ·   Daily streak " + save.daily.streak : "");
+  $("btnPlay").innerHTML = "▶&nbsp; PLAY LEVEL " + save.unlocked;
+  var doneToday = save.daily.lastDate === todayStr();
+  $("btnDaily").innerHTML = "◆&nbsp; DAILY CHALLENGE" + (doneToday ? " ✓" : "") +
+    (save.daily.streak ? " · STREAK " + save.daily.streak : "");
 }
 function renderLevels() {
   var html = "";
-  for (var th = 0; th < 3; th++) {
-    html += '<div class="theme-head">' + ["🍓", "🦊", "🚀"][th] + " " + THEMES[th].name +
-      " · Levels " + (th * 10 + 1) + "–" + (th * 10 + 10) + "</div><div class=\"level-grid\">";
-    for (var n = th * 10 + 1; n <= th * 10 + 10; n++) {
+  for (var ch = 0; ch < 6; ch++) {
+    html += '<div class="chap-head" style="--ac:' + CHAPTERS[ch].accent + '"><span class="dot"></span><b>' +
+      CHAPTERS[ch].name.toUpperCase() + "</b><span>Levels " + (ch * 10 + 1) + "–" + (ch * 10 + 10) +
+      (ch === 1 ? " · fog tiles" : ch === 2 ? " · locked tiles" : ch === 3 ? " · chained tiles" : "") +
+      "</span></div><div class=\"level-grid\">";
+    for (var n = ch * 10 + 1; n <= ch * 10 + 10; n++) {
       var locked = n > save.unlocked, st = save.stars[n] || 0;
+      var timed = levelParams(n).timed;
       html += '<button class="lvl' + (locked ? " locked" : "") + '" data-lvl="' + n + '"' +
-        (locked ? " disabled" : "") + ' aria-label="Level ' + n + (locked ? " locked" : "") + '">' +
-        (locked ? "🔒" : n) + '<span class="st">' +
+        (locked ? " disabled" : "") + ' aria-label="Level ' + n + (locked ? " locked" : "") +
+        (timed ? ", timed" : "") + '">' + (timed && !locked ? '<span class="tm">◷</span>' : "") +
+        (locked ? "✕" : n) + '<span class="st">' +
         (locked ? "" : "★".repeat(st) + "☆".repeat(3 - st)) + "</span></button>";
     }
     html += "</div>";
@@ -469,23 +775,60 @@ function boardMetrics() {
   var unit = Math.min(wrap.width / unitsW, wrap.height / unitsH);
   return { unit: unit, w: unit * unitsW, h: unit * unitsH };
 }
+function renderHud() {
+  $("hudLevel").innerHTML = game.mode === "daily"
+    ? "<b>Daily</b> · " + game.date.slice(5)
+    : "<b>Level " + game.level + "</b> · " + game.chapterName;
+  $("hudScore").textContent = game.score + (game.combo > 1 ? "  ×" + (1 + (game.combo - 1) * 0.5) : "");
+  $("hudLeft").textContent = "Tiles " + tilesLeft(game);
+  $("btnMute").textContent = save.muted ? "✕" : "♪";
+  $("btnMute").style.opacity = save.muted ? ".45" : "1";
+  var ht = $("hudTime");
+  if (game.timed) {
+    var left = game.timeLimit - elapsedSec();
+    ht.style.display = "";
+    ht.textContent = "◷ " + fmtTime(left);
+    ht.classList.toggle("warn", left <= 20);
+  } else if (game.mode === "daily") {
+    ht.style.display = "";
+    ht.textContent = "◷ " + fmtTime(elapsedSec());
+    ht.classList.remove("warn");
+  } else ht.style.display = "none";
+  $("nUndo").textContent = "×" + (LIMITS.undo - game.undosUsed);
+  $("nShuffle").textContent = "×" + (LIMITS.shuffle - game.shufflesUsed);
+  $("nHint").textContent = "×" + (LIMITS.hint - game.hintsUsed);
+  $("btnUndo").disabled = game.history.length === 0 || game.undosUsed >= LIMITS.undo || game.status === "won";
+  $("btnShuffle").disabled = game.shufflesUsed >= LIMITS.shuffle || game.status !== "playing";
+  $("btnHint").disabled = game.hintsUsed >= LIMITS.hint || game.status !== "playing";
+}
 function renderGame() {
-  document.body.className = "theme" + game.theme;
-  $("hudLevel").textContent = "Level " + game.level + " · " + game.themeName;
-  $("hudLeft").textContent = "Tiles left: " + tilesLeft(game);
-  $("btnMute").textContent = save.muted ? "🔇" : "🔊";
-  $("btnUndo").disabled = game.history.length === 0 || game.status === "won";
+  renderHud();
   var m = boardMetrics(), board = $("board");
   board.style.width = m.w + "px"; board.style.height = m.h + "px";
   var html = "";
   game.tiles.forEach(function (t) {
     if (t.gone) return;
-    var face = tileFace(game.theme, t.type), free = isFree(game, t);
-    html += '<button class="tile ' + (free ? "free" : "covered") + (t.id === hintId ? " hint" : "") +
-      '" data-id="' + t.id + '" aria-label="' + face[1] + ' tile' + (free ? "" : " (covered)") + '"' +
+    var face = GLYPHS[t.type], free = isFree(game, t);
+    var why = blockReason(game, t);
+    var revealed = isRevealed(game, t);
+    var cls = "tile " + (!free ? "covered" : why ? "blocked" : "free") +
+      (!revealed ? " fog" : "") + (t.id === hintId ? " hint" : "");
+    var badge = "";
+    if (t.lock > 0 && game.clearedTriples < t.lock)
+      badge = '<span class="bdg">' + LOCK_SVG + (t.lock - game.clearedTriples) + "</span>";
+    else if (t.chain >= 0 && !game.tiles[t.chain].gone)
+      badge = '<span class="bdg">' + CHAIN_SVG + "</span>";
+    else if (t.anchor && game.tiles.some(function (o) { return o.chain === t.id && !o.gone; }))
+      badge = '<span class="bdg">' + CHAIN_SVG + "</span>";
+    var label = !revealed ? "Fog tile" : face[1] + " tile";
+    if (why === "covered") label += " (covered)";
+    if (why === "locked") label += " (locked, clear " + (t.lock - game.clearedTriples) + " more triples)";
+    if (why === "chained") label += " (chained, take its partner first)";
+    html += '<button class="' + cls + '" data-id="' + t.id + '" aria-label="' + label + '"' +
       ' style="left:' + (t.x * m.unit) + "px;top:" + (t.y * m.unit) + "px;width:" + (m.unit * 0.96) +
-      "px;height:" + (m.unit * 0.96) + "px;font-size:" + (m.unit * 0.52) + "px;z-index:" + (10 + t.z) +
-      ";--tc:" + face[2] + '">' + face[0] + "</button>";
+      "px;height:" + (m.unit * 0.96) + "px;font-size:" + (m.unit * 0.5) + "px;z-index:" + (10 + t.z) +
+      ";--tc:" + face[2] + ";--depth:0 " + (3 + t.z * 2) + "px " + (6 + t.z * 3) + "px rgba(0,0,0,.6)\">" +
+      (revealed ? face[0] : "◌") + badge + "</button>";
   });
   board.innerHTML = html;
   Array.prototype.forEach.call(board.querySelectorAll(".tile"), function (el) {
@@ -494,30 +837,34 @@ function renderGame() {
   var tray = $("tray"), th = "";
   for (var i = 0; i < TRAY_SIZE; i++) {
     if (i < game.tray.length) {
-      var t2 = game.tiles[game.tray[i]], f2 = tileFace(game.theme, t2.type);
+      var t2 = game.tiles[game.tray[i]], f2 = GLYPHS[t2.type];
       th += '<div class="slot full" style="--tc:' + f2[2] + ";font-size:" +
-        Math.min(38, m.unit * 0.5) + 'px">' + f2[0] + "</div>";
+        Math.min(36, m.unit * 0.48) + 'px">' + f2[0] + "</div>";
     } else {
       th += '<div class="slot' + (game.tray.length >= TRAY_SIZE - 2 ? " danger" : "") + '"></div>';
     }
   }
   tray.innerHTML = th;
 }
+function floatScore(text) {
+  var f = $("floater");
+  f.textContent = text;
+  f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+}
 function onTileTap(el) {
-  if (busy || !game || game.status !== "playing") return;
+  if (busy || paused || !game || game.status !== "playing") return;
   var id = parseInt(el.dataset.id, 10), tile = game.tiles[id];
-  if (!isFree(game, tile)) {
+  if (blockReason(game, tile)) {
     el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
     sndBad(); vibrate(30); return;
   }
   busy = true; hintId = -1;
-  /* fly a clone to the tray, then apply the move */
   var r = el.getBoundingClientRect(), trayR = $("tray").getBoundingClientRect();
-  var face = tileFace(game.theme, tile.type);
+  var face = GLYPHS[tile.type];
   var fly = document.createElement("div");
   fly.className = "fly"; fly.textContent = face[0];
   fly.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width +
-    "px;height:" + r.height + "px;font-size:" + (r.width * 0.54) + "px;--tc:" + face[2];
+    "px;height:" + r.height + "px;font-size:" + (r.width * 0.52) + "px;--tc:" + face[2];
   document.body.appendChild(fly);
   el.style.visibility = "hidden";
   requestAnimationFrame(function () {
@@ -525,85 +872,149 @@ function onTileTap(el) {
     fly.style.left = (trayR.left + slotW * Math.min(game.tray.length, TRAY_SIZE - 1) + 6) + "px";
     fly.style.top = (trayR.top + 8) + "px";
     fly.style.width = (slotW - 12) + "px"; fly.style.height = (trayR.height - 16) + "px";
-    fly.style.fontSize = (slotW * 0.5) + "px";
+    fly.style.fontSize = (slotW * 0.48) + "px";
   });
   sndTap(); vibrate(12);
   setTimeout(function () {
     fly.remove();
-    var res = tapTile(game, id);
+    var res = tapTile(game, id, Date.now(), elapsedSec());
     busy = false;
     renderGame();
-    if (res.cleared) { sndClear(); vibrate([20, 40, 20]); }
+    if (res.cleared) {
+      sndClear(res.combo); vibrate([20, 40, 20]);
+      var tray = $("tray");
+      tray.classList.remove("flash"); void tray.offsetWidth; tray.classList.add("flash");
+      floatScore("+" + res.gained + (res.combo > 1 ? "  COMBO ×" + res.combo : ""));
+    }
     if (game.status === "won") onWin();
     else if (game.status === "lost") onLose();
   }, 270);
 }
+function stopTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+function startTick() {
+  stopTick();
+  tickTimer = setInterval(function () {
+    if (!game || paused || game.status !== "playing") return;
+    if (checkTimeout(game, elapsedSec())) { renderGame(); onLose(); return; }
+    renderHud();
+  }, 250);
+}
 function onWin() {
-  var stars = starsFor(game.undos, game.hints);
-  applyWin(save, game.level, stars); persist();
+  stopTick();
+  var el = elapsedSec();
+  var stars = starsFor({ assists: assistsUsed(game), elapsedSec: el, parSec: game.parSec,
+                         timed: game.timed, timeLimit: game.timeLimit });
   sndWin(); vibrate([30, 60, 30, 60, 60]);
-  $("endTitle").textContent = game.level >= TOTAL_LEVELS ? "You finished Tile Trio! 🎉" : "Level complete! 🎉";
+  if (game.mode === "daily") {
+    applyDailyWin(save, game.date, game.score, el); persist();
+    $("endTitle").textContent = "DAILY CLEAR";
+    $("endText").textContent = "Score " + game.score + " in " + fmtTime(el) +
+      " · best combo ×" + game.maxCombo + " · streak " + save.daily.streak +
+      (save.daily.bestScore ? " · best score " + save.daily.bestScore : "") + ".";
+    $("btnNext").style.display = "none";
+  } else {
+    applyWin(save, game.level, stars, game.score); persist();
+    $("endTitle").textContent = game.level >= TOTAL_LEVELS ? "VOID CONQUERED" : "LEVEL CLEAR";
+    $("endText").textContent = "Level " + game.level + " · " + game.chapterName +
+      " — score " + game.score + " in " + fmtTime(el) + ", best combo ×" + game.maxCombo +
+      (game.timeBonus ? ", time bonus +" + game.timeBonus : "") +
+      (assistsUsed(game) ? " (assists used: " + assistsUsed(game) + ")." : ", no assists. Flawless.");
+    $("btnNext").style.display = game.level >= TOTAL_LEVELS ? "none" : "";
+  }
   $("endStars").innerHTML = "★".repeat(stars) + '<span class="off">' + "★".repeat(3 - stars) + "</span>";
-  $("endText").textContent = "Level " + game.level + " cleared in " + game.moves + " taps" +
-    (game.undos || game.hints
-      ? " (undos: " + game.undos + ", hints: " + game.hints + ")."
-      : " with no undos or hints — perfect!");
-  $("btnNext").style.display = game.level >= TOTAL_LEVELS ? "none" : "";
   $("btnEndUndo").style.display = "none";
   setTimeout(function () { $("ovEnd").classList.add("on"); }, 450);
 }
 function onLose() {
+  stopTick();
   sndLose(); vibrate(120);
-  $("endTitle").textContent = "Tray full!";
+  $("endTitle").textContent = game.loseReason === "time" ? "TIME UP" : "TRAY FULL";
   $("endStars").innerHTML = '<span class="off">★★★</span>';
-  $("endText").textContent = "All 7 tray slots filled up on level " + game.level +
-    ". No lives lost — undo a move or just try again.";
+  $("endText").textContent = (game.loseReason === "time"
+    ? "The clock ran out with " + tilesLeft(game) + " tiles left."
+    : "All 7 tray slots filled with " + tilesLeft(game) + " tiles left.") +
+    " No lives lost — " + (game.undosUsed < LIMITS.undo && game.loseReason !== "time"
+      ? "undo a move or try again." : "shuffle the plan and try again.");
   $("btnNext").style.display = "none";
-  $("btnEndUndo").style.display = "";
+  $("btnEndUndo").style.display =
+    (game.loseReason !== "time" && game.undosUsed < LIMITS.undo && game.history.length) ? "" : "none";
   setTimeout(function () { $("ovEnd").classList.add("on"); }, 450);
 }
-function startLevel(n) {
-  game = createGame(n); busy = false; hintId = -1;
+function beginGame() {
+  busy = false; hintId = -1; paused = false;
+  elapsedBefore = 0; startStamp = Date.now();
   $("ovEnd").classList.remove("on"); $("ovPause").classList.remove("on");
   show("scrGame");
   requestAnimationFrame(renderGame);
+  startTick();
 }
-function goMenu() { $("ovEnd").classList.remove("on"); $("ovPause").classList.remove("on"); renderMenu(); show("scrMenu"); }
-function goLevels() { $("ovEnd").classList.remove("on"); $("ovPause").classList.remove("on"); renderLevels(); show("scrLevels"); }
+function startLevel(n) { game = createGame(n); beginGame(); }
+function startDaily() { game = createDaily(todayStr()); beginGame(); }
+function restart() {
+  if (!game) return;
+  if (game.mode === "daily") startDaily(); else startLevel(game.level);
+}
+function goMenu() { stopTick(); $("ovEnd").classList.remove("on"); $("ovPause").classList.remove("on"); renderMenu(); show("scrMenu"); }
+function goLevels() { stopTick(); $("ovEnd").classList.remove("on"); $("ovPause").classList.remove("on"); renderLevels(); show("scrLevels"); }
 
 $("btnPlay").addEventListener("click", function () { startLevel(save.unlocked); });
+$("btnDaily").addEventListener("click", startDaily);
 $("btnLevels").addEventListener("click", goLevels);
 $("btnLevelsBack").addEventListener("click", goMenu);
 $("btnPause").addEventListener("click", function () {
-  if (!game) return;
-  $("pauseInfo").textContent = "Level " + game.level + " · " + game.themeName +
-    " · " + tilesLeft(game) + " tiles left";
+  if (!game || game.status !== "playing") return;
+  elapsedBefore = elapsedSec(); paused = true;
+  $("pauseInfo").textContent = (game.mode === "daily" ? "Daily Challenge" :
+    "Level " + game.level + " · " + game.chapterName) +
+    " · " + tilesLeft(game) + " tiles left · score " + game.score;
   $("ovPause").classList.add("on");
 });
-$("btnResume").addEventListener("click", function () { $("ovPause").classList.remove("on"); });
-$("btnPauseRestart").addEventListener("click", function () { startLevel(game.level); });
+$("btnResume").addEventListener("click", function () {
+  paused = false; startStamp = Date.now();
+  $("ovPause").classList.remove("on"); renderGame();
+});
+$("btnPauseRestart").addEventListener("click", restart);
 $("btnPauseLevels").addEventListener("click", goLevels);
 $("btnPauseMenu").addEventListener("click", goMenu);
 $("btnNext").addEventListener("click", function () { startLevel(Math.min(TOTAL_LEVELS, game.level + 1)); });
-$("btnEndUndo").addEventListener("click", function () { if (undo(game)) { $("ovEnd").classList.remove("on"); renderGame(); } });
-$("btnRetry").addEventListener("click", function () { startLevel(game.level); });
+$("btnEndUndo").addEventListener("click", function () {
+  if (undo(game)) {
+    $("ovEnd").classList.remove("on");
+    elapsedBefore = elapsedSec(); startStamp = Date.now(); paused = false;
+    renderGame(); startTick();
+  }
+});
+$("btnRetry").addEventListener("click", restart);
 $("btnEndLevels").addEventListener("click", goLevels);
 $("btnEndMenu").addEventListener("click", goMenu);
-$("btnRestart").addEventListener("click", function () { if (game && !busy) startLevel(game.level); });
+$("btnRestart").addEventListener("click", function () { if (game && !busy) restart(); });
 $("btnUndo").addEventListener("click", function () {
-  if (!game || busy) return;
-  if (undo(game)) { hintId = -1; $("ovEnd").classList.remove("on"); sndTap(); vibrate(12); renderGame(); }
+  if (!game || busy || paused) return;
+  if (undo(game)) { hintId = -1; $("ovEnd").classList.remove("on"); sndTap(); vibrate(12); renderGame(); startTick(); }
+});
+$("btnShuffle").addEventListener("click", function () {
+  if (!game || busy || paused) return;
+  if (shuffleBoard(game)) { hintId = -1; sndClear(1); vibrate([15, 30, 15]); renderGame(); }
+  else { sndBad(); vibrate(30); }
 });
 $("btnHint").addEventListener("click", function () {
-  if (!game || busy) return;
+  if (!game || busy || paused) return;
   var id = findHint(game);
-  if (id >= 0) { hintId = id; sndTap(); renderGame(); setTimeout(function () { hintId = -1; if (game) renderGame(); }, 1500); }
+  if (id >= 0) {
+    hintId = id; sndTap(); renderGame();
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { hintId = -1; if (game) renderGame(); }, 1600);
+  } else { sndBad(); vibrate(30); }
 });
 $("btnMute").addEventListener("click", function () {
   save.muted = !save.muted; persist(); renderGame(); if (!save.muted) sndTap();
 });
-window.addEventListener("resize", function () { if (game && $("scrGame").classList.contains("on")) renderGame(); });
+window.addEventListener("resize", function () {
+  if (game && $("scrGame").classList.contains("on")) renderGame();
+});
 document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+document.addEventListener("dblclick", function (e) { e.preventDefault(); });
 
 renderMenu();
 </script>
